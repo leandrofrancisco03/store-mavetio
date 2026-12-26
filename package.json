@@ -23,7 +23,11 @@
     "launch:check": "tsx scripts/launch-check.ts",
     "dev:review": "cross-env CONTENT_PREVIEW=true astro dev --host 127.0.0.1",
     "build:production": "cross-env PUBLIC_INDEXABLE=true CONTENT_PREVIEW=false npm run build",
-    "dev:public": "astro dev --host 127.0.0.1"
+    "dev:public": "astro dev --host 127.0.0.1",
+    "build:cloudflare": "cross-env CONTENT_PREVIEW=false PUBLIC_PURCHASES_ENABLED=true npm run build",
+    "cloudflare:check": "wrangler deploy --dry-run --outdir artifacts/wrangler-check",
+    "cloudflare:deploy": "wrangler deploy",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -50,13 +54,18 @@
     "globals": "^17.15.0",
     "gray-matter": "^4.0.3",
     "lighthouse": "^13.8.0",
+    "patch-package": "^8.0.1",
     "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   },
   "overrides": {
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "4.1.2",
+    "parse5": "^8.1.1",
+    "parse5-htmlparser2-tree-adapter": "^8.0.2"
   }
 }

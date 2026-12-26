@@ -15,3 +15,4 @@ La raíz real es esta carpeta, aunque el dominio sea store.mavetio.com.
 - Ejecutar `npm run verify` y `npm run test:e2e` para cambios funcionales. Registrar resultados reales y límites en IMPLEMENTATION_STATUS.md.
 - Mantener `.env` fuera de Git. No usar secretos PUBLIC_. No modificar otros repositorios de Mavetio.
 - Mantener manuales, checklist y estado al cambiar comportamiento. No crear rutas futuras vacías indexables.
+Cloudflare Workers Static Assets es el destino elegido por el titular. Usar wrangler.jsonc, build:cloudflare y validación dry-run antes de publicar.

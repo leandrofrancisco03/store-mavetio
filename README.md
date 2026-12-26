@@ -61,3 +61,4 @@ No se han publicado servicios ni modificado DNS o Gumroad. La activación comerc
 
 npm run dev muestra borradores locales sin indexarlos. npm run dev:public muestra solo contenido publicado con la configuración predeterminada. npm run build conserva los controles de publicación. Variables opcionales y valores predeterminados en src/config/resolve.ts.
 Quick CRM 4.0.0 tiene compra directa en npm run build. Para suspender ventas usar PUBLIC_PURCHASES_ENABLED=false y recompilar. npm run dev solo simula. En Cloudflare Production establecer PUBLIC_PURCHASES_ENABLED=true si existía un bloqueo anterior.
+Despliegue elegido: Cloudflare Workers Static Assets. Configuración y valores del panel en docs/cloudflare-workers.md.

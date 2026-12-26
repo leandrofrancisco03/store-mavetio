@@ -22,3 +22,11 @@ El precio de Quick CRM y el checkout directo se verificaron en Chromium de escri
 Las imágenes raster locales usadas por el contenido se optimizan automáticamente durante postbuild a WebP con srcset. Los datos estructurados de fichas públicas incluyen entidades SoftwareApplication, ImageObject y VideoObject cuando existe el contenido necesario. Las fichas futuras no se publican antes de publishedAt.
 
 Se añadió npm run launch:check para generar un informe verificable de preparación, sin activar compras o modificar cuentas. La analítica de catálogo ahora incluye items saneados y se ajustó la cola gtag al protocolo Arguments de Google. Se corrigió la separación del nombre visible de la marca para alinearlo con su etiqueta accesible.
+
+## Corrección de dependencias HTML
+
+domutils 4.1.2 corrige los avisos de recorrido y procesamiento de árboles. parse5 >=8.1.1 corrige el tratamiento de sustitutos Unicode. El adaptador parse5-htmlparser2-tree-adapter >=8.0.2 conserva una combinación compatible con parse5. Versiones bloqueadas en package-lock.json.
+
+Cheerio-select usa funciones de comprobación de tipos que domutils 4 retiró de sus exports. patches/domutils+4.1.2.patch las reexporta desde domhandler sin sustituir los algoritmos corregidos. postinstall con patch-package se ejecuta en npm ci. La versión exacta 4.1.2 evita que una actualización inadvertida invalide el parche. Al actualizar domutils, revisar si el parche sigue siendo necesario y ejecutar los controles del proyecto.
+
+La prueba html-compatibility verifica selectores, mutación y serialización. npm audit refleja las versiones instaladas. El resultado cero avisos corresponde a la base de avisos disponible al ejecutar el comando y no garantiza ausencia de defectos desconocidos.
