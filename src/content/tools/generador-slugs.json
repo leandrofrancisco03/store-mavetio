@@ -27,5 +27,8 @@
     }
   ],
   "seoTitle": "Generador de slugs gratis | Mavetio",
-  "seoDescription": "Convierte un título en un slug con minúsculas, números y guiones. Normaliza acentos y elimina signos para preparar rutas claras y consistentes."
+  "seoDescription": "Convierte un título en un slug con minúsculas, números y guiones. Normaliza acentos y elimina signos para preparar rutas claras y consistentes.",
+  "relatedArticleIds": [
+    "crear-slugs-seo"
+  ]
 }

@@ -27,5 +27,8 @@
     }
   ],
   "seoTitle": "Generador de códigos QR gratis | Mavetio",
-  "seoDescription": "Convierte texto o una URL en un código QR y descarga una imagen PNG. El contenido se procesa en tu navegador, sin registro ni servicios externos."
+  "seoDescription": "Convierte texto o una URL en un código QR y descarga una imagen PNG. El contenido se procesa en tu navegador, sin registro ni servicios externos.",
+  "relatedArticleIds": [
+    "crear-codigo-qr"
+  ]
 }

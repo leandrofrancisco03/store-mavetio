@@ -27,5 +27,8 @@
     }
   ],
   "seoTitle": "Formateador y validador JSON gratis | Mavetio",
-  "seoDescription": "Valida la sintaxis de un documento JSON, aplica sangría o compacta el resultado y descarga el archivo. Todo se procesa localmente en el navegador."
+  "seoDescription": "Valida la sintaxis de un documento JSON, aplica sangría o compacta el resultado y descarga el archivo. Todo se procesa localmente en el navegador.",
+  "relatedArticleIds": [
+    "validar-formatear-json"
+  ]
 }

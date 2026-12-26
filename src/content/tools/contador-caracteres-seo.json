@@ -1,1 +1,38 @@
-{"slug":"contador-caracteres-seo","title":"Contador de caracteres SEO","description":"Revisa la longitud de tus títulos y metadescripciones mientras escribes. Una referencia sencilla para comunicar el valor de cada página.","icon":"type","status":"published","instructions":["Escribe el título y la descripción de tu página.","Observa el conteo de caracteres y palabras en tiempo real.","Revisa que ambos textos describan el contenido con claridad. El conteo es orientativo."],"examples":["Un título concreto como Plantilla para organizar consultas de clientes informa mejor que Inicio o Bienvenidos."],"useCases":["Revisar metadatos antes de publicar un artículo.","Comparar dos versiones de un título con la misma intención."],"faq":[{"question":"¿Google tiene un límite fijo de caracteres?","answer":"No hay un límite editorial universal que garantice la visualización completa. El espacio, el dispositivo y los sistemas del buscador influyen en lo que se muestra."},{"question":"¿La vista previa es un resultado real?","answer":"No. Es una presentación orientativa del texto. Los buscadores pueden generar títulos y fragmentos diferentes."},{"question":"¿Cuenta emojis y acentos?","answer":"El conteo utiliza puntos de código Unicode. Un emoji compuesto puede contar como varios caracteres; no mide píxeles."}],"seoTitle":"Contador de caracteres para SEO gratis | Mavetio","seoDescription":"Cuenta caracteres y palabras en títulos y metadescripciones. Revisa tus textos SEO en tiempo real, gratis y sin enviar el contenido a servidores."}
+{
+  "slug": "contador-caracteres-seo",
+  "title": "Contador de caracteres SEO",
+  "description": "Revisa la longitud de tus títulos y metadescripciones mientras escribes. Una referencia sencilla para comunicar el valor de cada página.",
+  "icon": "type",
+  "status": "published",
+  "instructions": [
+    "Escribe el título y la descripción de tu página.",
+    "Observa el conteo de caracteres y palabras en tiempo real.",
+    "Revisa que ambos textos describan el contenido con claridad. El conteo es orientativo."
+  ],
+  "examples": [
+    "Un título concreto como Plantilla para organizar consultas de clientes informa mejor que Inicio o Bienvenidos."
+  ],
+  "useCases": [
+    "Revisar metadatos antes de publicar un artículo.",
+    "Comparar dos versiones de un título con la misma intención."
+  ],
+  "faq": [
+    {
+      "question": "¿Google tiene un límite fijo de caracteres?",
+      "answer": "No hay un límite editorial universal que garantice la visualización completa. El espacio, el dispositivo y los sistemas del buscador influyen en lo que se muestra."
+    },
+    {
+      "question": "¿La vista previa es un resultado real?",
+      "answer": "No. Es una presentación orientativa del texto. Los buscadores pueden generar títulos y fragmentos diferentes."
+    },
+    {
+      "question": "¿Cuenta emojis y acentos?",
+      "answer": "El conteo utiliza puntos de código Unicode. Un emoji compuesto puede contar como varios caracteres; no mide píxeles."
+    }
+  ],
+  "seoTitle": "Contador de caracteres para SEO gratis | Mavetio",
+  "seoDescription": "Cuenta caracteres y palabras en títulos y metadescripciones. Revisa tus textos SEO en tiempo real, gratis y sin enviar el contenido a servidores.",
+  "relatedArticleIds": [
+    "escribir-titulos-metadescripciones"
+  ]
+}

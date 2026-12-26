@@ -16,3 +16,5 @@ Revisar con npm run dev:review. Todos permanecen pending-review; no hay autoriza
 | seguimiento-comercial-clientes/ | Responsable, próxima acción y cierre |
 
 Aprobar por slug o en conjunto. Después seguir content-writing-guide.md. Son textos completos con ejemplos identificados, preguntas frecuentes y recursos; no contienen estadísticas inventadas ni pretenden experiencia personal con software no revisado. Las fuentes oficiales aparecen junto a las afirmaciones. Marketplace describe un método propio, no instrucciones de una interfaz cambiante.
+
+Actualización: por solicitud del titular se publica en código extensiones-chrome-emprendedores y se añaden seis tutoriales públicos de herramientas. Los otros nueve artículos previos permanecen pendientes de aprobación. Nuevos tutoriales: crear-enlace-whatsapp, escribir-titulos-metadescripciones, crear-enlaces-utm, crear-codigo-qr, validar-formatear-json y crear-slugs-seo. Su despliegue requiere subir cambios y compilar en Cloudflare.

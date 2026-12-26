@@ -62,7 +62,7 @@ faq:
   - question: ¿Quién confirma cada envío?
     answer: Tú revisas el borrador y pulsas Enviar en WhatsApp Web para cada conversación.
 relatedProducts: []
-relatedArticles: [organizar-clientes-whatsapp, etiquetas-estados-clientes, notas-seguimiento-comercial, respuestas-rapidas, crm-pago-unico-vs-suscripcion]
+relatedArticles: [extensiones-chrome-emprendedores, crear-enlace-whatsapp, organizar-clientes-whatsapp, etiquetas-estados-clientes, notas-seguimiento-comercial, respuestas-rapidas, crm-pago-unico-vs-suscripcion]
 relatedTools: [generador-enlaces-whatsapp]
 featured: true
 status: published

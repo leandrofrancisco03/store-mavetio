@@ -1,1 +1,39 @@
-{"slug":"generador-utm","title":"Generador de parámetros UTM","description":"Construye enlaces de campaña con fuente, medio y nombre consistentes. Mantén el control sobre cómo etiquetas tus acciones de difusión.","icon":"link","status":"published","instructions":["Pega la URL completa del destino.","Completa fuente, medio y campaña; usa nombres consistentes y evita datos personales.","Añade término y contenido si necesitas distinguir variantes.","Genera el enlace y comprueba que el destino sea correcto antes de compartirlo."],"examples":["Fuente: newsletter. Medio: email. Campaña: recursos-diciembre. Contenido: boton-principal."],"useCases":["Diferenciar enlaces de una newsletter y una publicación orgánica.","Comparar ubicaciones de un enlace en una misma campaña."],"faq":[{"question":"¿Añadir UTM garantiza medir una venta?","answer":"No. Solo etiqueta la URL. La atribución depende de la configuración, el consentimiento y la continuidad de medición entre sitios."},{"question":"¿Puedo usar UTM en enlaces internos?","answer":"Evítalo. Usa estos parámetros en campañas externas; los enlaces internos y canonicals deben permanecer limpios."},{"question":"¿Qué ocurre si mi URL ya tiene parámetros?","answer":"Se conservan los parámetros ajenos a UTM. Los UTM indicados se sustituyen y los opcionales vacíos se eliminan."}],"seoTitle":"Generador de enlaces UTM gratis | Mavetio","seoDescription":"Crea enlaces UTM para campañas con fuente, medio, nombre y variantes. Conserva los parámetros del destino y copia la URL sin registro."}
+{
+  "slug": "generador-utm",
+  "title": "Generador de parámetros UTM",
+  "description": "Construye enlaces de campaña con fuente, medio y nombre consistentes. Mantén el control sobre cómo etiquetas tus acciones de difusión.",
+  "icon": "link",
+  "status": "published",
+  "instructions": [
+    "Pega la URL completa del destino.",
+    "Completa fuente, medio y campaña; usa nombres consistentes y evita datos personales.",
+    "Añade término y contenido si necesitas distinguir variantes.",
+    "Genera el enlace y comprueba que el destino sea correcto antes de compartirlo."
+  ],
+  "examples": [
+    "Fuente: newsletter. Medio: email. Campaña: recursos-diciembre. Contenido: boton-principal."
+  ],
+  "useCases": [
+    "Diferenciar enlaces de una newsletter y una publicación orgánica.",
+    "Comparar ubicaciones de un enlace en una misma campaña."
+  ],
+  "faq": [
+    {
+      "question": "¿Añadir UTM garantiza medir una venta?",
+      "answer": "No. Solo etiqueta la URL. La atribución depende de la configuración, el consentimiento y la continuidad de medición entre sitios."
+    },
+    {
+      "question": "¿Puedo usar UTM en enlaces internos?",
+      "answer": "Evítalo. Usa estos parámetros en campañas externas; los enlaces internos y canonicals deben permanecer limpios."
+    },
+    {
+      "question": "¿Qué ocurre si mi URL ya tiene parámetros?",
+      "answer": "Se conservan los parámetros ajenos a UTM. Los UTM indicados se sustituyen y los opcionales vacíos se eliminan."
+    }
+  ],
+  "seoTitle": "Generador de enlaces UTM gratis | Mavetio",
+  "seoDescription": "Crea enlaces UTM para campañas con fuente, medio, nombre y variantes. Conserva los parámetros del destino y copia la URL sin registro.",
+  "relatedArticleIds": [
+    "crear-enlaces-utm"
+  ]
+}

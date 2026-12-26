@@ -1,1 +1,41 @@
-{"slug":"generador-enlaces-whatsapp","title":"Generador de enlaces de WhatsApp","description":"Crea un enlace para iniciar una conversación con un mensaje preparado. Copia el resultado y compártelo donde tus clientes puedan encontrarte.","icon":"message","status":"published","instructions":["Introduce el número con código de país, sin el prefijo 00.","Escribe un mensaje inicial opcional. No incluyas datos privados.","Genera y copia el enlace. Compruébalo antes de publicarlo."],"examples":["Para una página de contacto, prepara un mensaje como: Hola, quisiera información sobre sus servicios."],"useCases":["Facilitar consultas entrantes desde una página de contacto.","Añadir un enlace de atención en la biografía de un negocio."],"faq":[{"question":"¿Envía mensajes automáticamente?","answer":"No. Solo genera un enlace. La persona que lo abre decide si inicia la conversación y envía el mensaje."},{"question":"¿Comprueba que el número existe?","answer":"No. Valida la estructura internacional, pero no consulta WhatsApp ni comprueba la titularidad de una cuenta."},{"question":"¿Se guarda mi número?","answer":"No se almacena ni se envía a Mavetio. El número sí forma parte del enlace que tú decidas compartir."}],"relatedProductIds":["quick-crm-whatsapp"],"relatedArticleIds":["organizar-clientes-whatsapp"],"seoTitle":"Generador de enlaces de WhatsApp gratis | Mavetio","seoDescription":"Genera enlaces de WhatsApp con un mensaje personalizado. Sin registro, con validación de formato y procesamiento local en tu navegador."}
+{
+  "slug": "generador-enlaces-whatsapp",
+  "title": "Generador de enlaces de WhatsApp",
+  "description": "Crea un enlace para iniciar una conversación con un mensaje preparado. Copia el resultado y compártelo donde tus clientes puedan encontrarte.",
+  "icon": "message",
+  "status": "published",
+  "instructions": [
+    "Introduce el número con código de país, sin el prefijo 00.",
+    "Escribe un mensaje inicial opcional. No incluyas datos privados.",
+    "Genera y copia el enlace. Compruébalo antes de publicarlo."
+  ],
+  "examples": [
+    "Para una página de contacto, prepara un mensaje como: Hola, quisiera información sobre sus servicios."
+  ],
+  "useCases": [
+    "Facilitar consultas entrantes desde una página de contacto.",
+    "Añadir un enlace de atención en la biografía de un negocio."
+  ],
+  "faq": [
+    {
+      "question": "¿Envía mensajes automáticamente?",
+      "answer": "No. Solo genera un enlace. La persona que lo abre decide si inicia la conversación y envía el mensaje."
+    },
+    {
+      "question": "¿Comprueba que el número existe?",
+      "answer": "No. Valida la estructura internacional, pero no consulta WhatsApp ni comprueba la titularidad de una cuenta."
+    },
+    {
+      "question": "¿Se guarda mi número?",
+      "answer": "No se almacena ni se envía a Mavetio. El número sí forma parte del enlace que tú decidas compartir."
+    }
+  ],
+  "relatedProductIds": [
+    "quick-crm-whatsapp"
+  ],
+  "relatedArticleIds": [
+    "crear-enlace-whatsapp"
+  ],
+  "seoTitle": "Generador de enlaces de WhatsApp gratis | Mavetio",
+  "seoDescription": "Genera enlaces de WhatsApp con un mensaje personalizado. Sin registro, con validación de formato y procesamiento local en tu navegador."
+}
