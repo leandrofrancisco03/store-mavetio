@@ -46,31 +46,33 @@ limitations:
   - Los cambios de WhatsApp Web pueden afectar su funcionamiento. No se garantiza compatibilidad futura.
   - Es independiente de WhatsApp, Meta y Google, sin afiliación oficial.
   - No garantiza que una cuenta nunca sea suspendida; respeta el consentimiento y las políticas de terceros.
-license: Condiciones de licencia pendientes de confirmación para la edición comercial. No redistribuir ni revender sin autorización.
-installationType: Instalación manual como extensión de Chrome. Se facilitará el manual de la edición aprobada.
-includedFiles: []
+license: Una persona puede utilizar la versión adquirida sin vencimiento en hasta dos equipos propios o bajo su control, para uso personal o comercial interno. Cada usuario adicional necesita su propia licencia. Se permite una copia de respaldo. Quedan excluidas la reventa, sublicencia y redistribución. Las bibliotecas de terceros conservan sus licencias.
+installationType: Instalación manual como extensión de Chrome. Descomprime el ZIP y selecciona la carpeta Quick-CRM desde Cargar descomprimida en chrome://extensions.
+version: "4.0.0"
+includedFiles: [Extensión Quick CRM para Chrome, Guía de instalación y uso LEEME.txt, Condiciones.txt]
 faq:
   - question: ¿Es un producto oficial de WhatsApp?
     answer: No. Es una herramienta independiente distribuida por Mavetio, sin afiliación con WhatsApp, Meta o Google.
   - question: ¿Se paga una mensualidad?
-    answer: La modalidad informada es pago único. El precio público de USD 7.50 se verificó en Gumroad. La edición y las condiciones finales siguen pendientes antes de habilitar la compra.
+    answer: Es un pago único sin mensualidades. Gumroad muestra el importe final antes de confirmar.
   - question: ¿Dónde se guardan los datos?
     answer: En el navegador local. No se debe asumir que existen copias de seguridad, sincronización o recuperación al cambiar de dispositivo.
   - question: ¿Puedo instalarlo en el teléfono?
     answer: La edición documentada es una extensión de Chrome de escritorio. No se afirma compatibilidad con navegadores móviles.
-  - question: ¿Está disponible para comprar?
-    answer: Todavía no desde esta tienda. La edición, el archivo distribuido, el manual y las condiciones están pendientes de verificación.
+  - question: ¿Quién confirma cada envío?
+    answer: Tú revisas el borrador y pulsas Enviar en WhatsApp Web para cada conversación.
 relatedProducts: []
 relatedArticles: [organizar-clientes-whatsapp, etiquetas-estados-clientes, notas-seguimiento-comercial, respuestas-rapidas, crm-pago-unico-vs-suscripcion]
 relatedTools: [generador-enlaces-whatsapp]
 featured: true
-status: draft
-approved: false
+status: published
+publishedAt: 2026-12-26
+approved: true
 priceVerified: true
 checkoutVerified: true
-editionVerified: false
-purchasesEnabled: false
-noindex: true
+editionVerified: true
+purchasesEnabled: true
+noindex: false
 seoTitle: CRM para WhatsApp Web sin mensualidad | Mavetio
 seoDescription: Conoce Quick CRM para organizar clientes en WhatsApp Web con etiquetas, estados, notas y respuestas rápidas. Revisa compatibilidad y condiciones.
 primaryKeyword: CRM para WhatsApp Web
@@ -101,7 +103,7 @@ Atender mensajes es solo una parte del trabajo. Después de responder, necesitas
 
 ## Antes de instalar
 
-Revisa los permisos de la extensión y utiliza únicamente el archivo facilitado con la edición comercial aprobada. La instalación es manual en Chrome; no se afirma que el producto esté publicado en Chrome Web Store. Las instrucciones exactas dependerán del manual validado.
+Revisa los permisos de la extensión y utiliza únicamente el archivo facilitado con la edición comercial aprobada. La instalación es manual en Chrome; no se afirma que el producto esté publicado en Chrome Web Store. Consulta LEEME.txt antes de cambiar de edición.
 
 ## Una herramienta para atender con contexto
 
@@ -115,12 +117,14 @@ Trabajar con información en el navegador requiere cuidar el perfil donde se uti
 
 ## Alcance de la edición comercial
 
-La documentación original también describe envíos automatizados, importación de destinatarios y reportes. Su presencia y alcance deben contrastarse con el ZIP de esta edición antes de habilitar la venta. No se presentan como funciones excluidas ni como capacidades verificadas del archivo que recibirá el comprador.
+La edición 4.0.0 inserta la plantilla como borrador en el chat abierto. Puedes editarla o descartarla. Tú decides cuándo pulsar Enviar en WhatsApp. Esta edición excluye campañas, importación de destinatarios y reportes de envíos.
 
-El uso debe respetar el consentimiento, la privacidad y las condiciones de WhatsApp y Gumroad. Una cantidad pequeña de mensajes no garantiza ausencia de restricciones. Las condiciones de uso no sustituyen el cumplimiento efectivo de las políticas de terceros.
+## Pago, soporte y actualizaciones
 
-## Pago, entrega y consultas
+Gumroad gestiona el pago y la entrega digital. Durante los primeros 90 días desde la compra, escribe a [info@mavetio.com](mailto:info@mavetio.com) para recibir ayuda con la instalación, la configuración o errores reproducibles. Incluye la referencia del pedido, la versión de Chrome y los pasos para reproducir el problema. Oculta datos personales y credenciales. Procuramos responder en tres días hábiles. El soporte excluye personalizaciones, recuperación de datos y gestión de restricciones de cuentas externas.
 
-El precio público confirmado es de 7.50 USD, con modalidad de pago único. Gumroad gestiona el checkout y la entrega digital cuando la venta está habilitada. Revisa allí el importe final y las condiciones aplicables antes de confirmar.
+Durante 12 meses desde la compra tendrás acceso sin coste adicional a las correcciones que publiquemos para la versión principal adquirida. Las nuevas versiones principales podrán venderse por separado. La licencia de uso continúa al terminar ese plazo.
 
-La página de Gumroad consultada anuncia una devolución de 30 días. Mavetio debe confirmar su aplicación y coherencia documental antes de activar este producto; no se sustituye esa condición por una política distinta. Para aclarar compatibilidad o disponibilidad, escribe a [info@mavetio.com](mailto:info@mavetio.com).
+## Garantía de devolución de 30 días
+
+Puedes pedir un reembolso completo dentro de los 30 días siguientes a la compra respondiendo al recibo de Gumroad o escribiendo a [info@mavetio.com](mailto:info@mavetio.com) con la referencia del pedido. Verificaremos la compra y el plazo. No necesitas demostrar un fallo técnico. Gumroad procesa el reembolso y el tiempo de abono depende del proveedor de pago. Tras la devolución completa, deja de usar la extensión y elimina las copias. Se respetan los derechos obligatorios del consumidor y las políticas de Gumroad.

@@ -33,5 +33,10 @@ const purchasable = canBuy(p, site.payment.enabled);
 {tools.some(t => p.relatedTools.includes(t.data.slug)) && <section class="section"><h2>Herramientas que complementan tu trabajo</h2><div class="grid-3">{tools.filter(t => p.relatedTools.includes(t.data.slug)).map(t => <ToolCard tool={t.data}/>)}</div></section>}
 {articles.some(a => p.relatedArticles.includes(a.data.slug)) && <section class="section"><h2>Aprende a organizar tu trabajo</h2><div class="grid-3">{articles.filter(a => p.relatedArticles.includes(a.data.slug)).map(a => <ArticleCard article={a.data}/>)}</div></section>}
 {products.some(a => p.relatedProducts.includes(a.data.id)) && <section class="section"><h2>Productos relacionados</h2><div class="grid-3">{products.filter(a => p.relatedProducts.includes(a.data.id)).map(a => <ProductCard product={a.data}/>)}</div></section>}
-</div>{purchasable && <div class="mobile-buy"><strong>{money(p.price, p.currency)}</strong><BuyButton productId={p.id} placement="mobile-sticky"/></div>}
+</div>{(purchasable || (import.meta.env.DEV && site.preview && p.status !== "unavailable")) && <div class="mobile-buy"><strong>{money(p.price, p.currency)}</strong><BuyButton productId={p.id} placement="mobile-sticky"/></div>}
+{import.meta.env.DEV && site.preview && <dialog id="demo-buy" class="card" aria-labelledby="demo-title" style="margin:auto;max-width:min(400px,90vw);color:inherit"><h2 id="demo-title" style="font-size:1.5rem">Simulación de compra</h2><p>{p.shortName || p.name} · {money(p.price,p.currency)} USD</p><p>Vista local. No se ha creado ningún pedido ni se ha enviado información a Gumroad.</p><form method="dialog"><button class="btn btn-primary">Cerrar</button></form></dialog>}
 </BaseLayout>
+<script>
+  const demo = document.querySelector<HTMLDialogElement>('#demo-buy');
+  document.querySelectorAll('[data-demo-buy]').forEach(button => button.addEventListener('click', () => demo?.showModal()));
+</script>

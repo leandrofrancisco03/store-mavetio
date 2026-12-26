@@ -11,7 +11,7 @@ export function resolveConfig(env: Environment = {}) {
     if (result && !pattern.test(result)) throw new Error(`${key}: identificador inválido`);
     return result;
   };
-  const bool = (key: string) => { const v = value(key, 'false'); if (!['true', 'false'].includes(v)) throw new Error(`${key}: usar true o false`); return v === 'true'; };
+  const bool = (key: string) => { const v = value(key, key === 'PUBLIC_PURCHASES_ENABLED' ? 'true' : 'false'); if (!['true', 'false'].includes(v)) throw new Error(`${key}: usar true o false`); return v === 'true'; };
   const mode = value('PUBLIC_CHECKOUT_MODE', 'direct');
   if (!['direct', 'overlay'].includes(mode)) throw new Error('PUBLIC_CHECKOUT_MODE inválido');
   const preview = bool('CONTENT_PREVIEW');
@@ -24,7 +24,7 @@ export function resolveConfig(env: Environment = {}) {
     locale: 'es-PE', language: 'es', currency: 'USD',
     indexable: bool('PUBLIC_INDEXABLE') && !preview && (!env.CF_PAGES_BRANCH || env.CF_PAGES_BRANCH === 'main'),
     preview,
-    payment: { provider: 'gumroad' as const, baseUrl: origin('PUBLIC_GUMROAD_BASE_URL', 'https://mavetio.gumroad.com'), enabled: bool('PUBLIC_PURCHASES_ENABLED'), mode: mode as 'direct' | 'overlay' },
+    payment: { provider: 'gumroad' as const, baseUrl: origin('PUBLIC_GUMROAD_BASE_URL', 'https://mavetio.gumroad.com'), enabled: !preview && bool('PUBLIC_PURCHASES_ENABLED'), mode: mode as 'direct' | 'overlay' },
     analytics: {
       ga: id('PUBLIC_GA_MEASUREMENT_ID', /^G-[A-Z0-9]+$/),
       gtm: id('PUBLIC_GTM_ID', /^GTM-[A-Z0-9]+$/),

@@ -56,3 +56,8 @@ Antes de E2E: `npx playwright install chromium` y `npm run build`. CI instala Ch
 - [Resultados y pendientes reales](IMPLEMENTATION_STATUS.md).
 
 No se han publicado servicios ni modificado DNS o Gumroad. La activación comercial del CRM sigue bloqueada por verificación de edición, archivos, políticas, precio y enlace. Los IDs externos son opcionales. La indexación se habilita explícitamente mediante `PUBLIC_INDEXABLE=true` después de revisión. No equivale a una autorización para desplegar.
+
+## Revisión local del catálogo
+
+npm run dev muestra borradores locales sin indexarlos. npm run dev:public muestra solo contenido publicado con la configuración predeterminada. npm run build conserva los controles de publicación. Variables opcionales y valores predeterminados en src/config/resolve.ts.
+Quick CRM 4.0.0 tiene compra directa en npm run build. Para suspender ventas usar PUBLIC_PURCHASES_ENABLED=false y recompilar. npm run dev solo simula. En Cloudflare Production establecer PUBLIC_PURCHASES_ENABLED=true si existía un bloqueo anterior.

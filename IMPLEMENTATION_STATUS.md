@@ -64,3 +64,16 @@ No se realizaron despliegues, compras, modificaciones de DNS ni cambios en Gumro
 - 21 pruebas unitarias, 14 E2E y 8 de integración aprobadas durante esta ampliación. No se publicaron fixtures y el build se restauró sin ellos.
 
 Permanecen pendientes los archivos reales de la edición y su aprobación, activos oficiales, revisión legal, IDs opcionales y servicios externos autorizados. La nueva comprobación pública sustituye el pendiente anterior de precio/enlace; no sustituye la revisión de edición ni de políticas.
+
+## Revisión local del catálogo
+
+npm run dev muestra borradores locales sin indexarlos. npm run dev:public muestra solo contenido publicado con la configuración predeterminada. npm run build conserva los controles de publicación. Variables opcionales y valores predeterminados en src/config/resolve.ts.
+Verificación de desarrollo: npm run verify aprobado, 23 unitarias. build:review generó ficha Quick CRM. E2E pendiente de repetición por conflicto de puerto 4321 y limitaciones del navegador local.
+Resultado final que sustituye el pendiente anterior: npm run verify y 18/18 E2E aprobadas en puerto 4397. Chromium con npm run dev comprobó catálogo, ficha y simulación de compra Quick CRM a 1440 y 390 px, sin solicitudes externas ni pedidos. Capturas en artifacts/compra-*.png y simulacion-*.png.
+
+Revisión Quick CRM 3.9.0: ZIP inspeccionado estáticamente, manual presente, automatización confirmada. Sustituye el pendiente de recibir el ZIP. Condiciones para revisión en docs/quick-crm-condiciones.md. Venta bloqueada por modalidad de envío y aprobación comercial pendiente.
+
+Quick CRM: titular aprobó licencia, soporte, actualizaciones y devolución de docs/quick-crm-condiciones.md. Sustituye el pendiente de aprobación de esos textos. El ZIP 3.9.0 disponible confirma el lote completo y ejecuta clics automáticos. Falta revisar el nuevo archivo con confirmación individual y comprobar la entrega actualizada en Gumroad.
+
+Quick CRM 4.0.0 manual preparado en artifacts/Quick-CRM-Manual-4.0.0.zip fuera del sitio. Sustituye la descripción 3.9.0. Chromium con editor simulado verificó inserción, cancelación y cero clics de envío. Validación editorial correcta. Falta prueba en WhatsApp Web y sustitución del ZIP en Gumroad. Tras verificar entrega, marcar editionVerified y approved, status published, publishedAt real, noindex false, PUBLIC_PURCHASES_ENABLED=true y recompilar.
+26/12/2026. El titular confirma prueba manual y reemplazo en Gumroad. Quick CRM 4.0.0 publicado en build local. npm run verify aprobado, 23 unitarias y 25 HTML. Chromium 1440 y 390 px: clic desde ficha compilada a gumroad.com/checkout, Quick CRM, Mavetio, USD 7.50. Sin compra ni despliegue. Sustituye pendientes anteriores de edición y venta.

@@ -9,7 +9,7 @@ test('BuyButton renderizado cambia dominio, mantiene fallback y valida Offer',as
   const json=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent()||'{}');const product=json['@graph'].find((e:Record<string,unknown>)=>e['@type']==='Product');expect(product.offers.price).toBe(7.5);await expect(page.locator('[data-product-price]')).toHaveAttribute('data-product-price','7.5');
   await page.route('https://qa-changed.gumroad.com/**',r=>r.fulfill({status:200,contentType:'text/html',body:'<h1>Destino de checkout interceptado por la prueba</h1>'}));await buttons.first().click();await expect(page).toHaveURL('https://qa-changed.gumroad.com/l/qa-fixture?wanted=true');
   const context=await browser.newContext({javaScriptEnabled:false});const plain=await context.newPage();await plain.route('https://qa-changed.gumroad.com/**',r=>r.fulfill({status:200,contentType:'text/html',body:'<h1>Fallback sin JavaScript</h1>'}));await plain.goto('http://127.0.0.1:4321/productos/qa-checkout-fixture/');await plain.locator('[data-checkout-mode]').first().click();await expect(plain).toHaveURL(/qa-changed.gumroad.com/);await context.close();
-  expect((await request.get('/productos/quick-crm-whatsapp/')).status()).toBe(404);
+  expect((await request.get('/productos/quick-crm-whatsapp/')).status()).toBe(200);
 });
 test('Markdown publica tabla, TOC, CTA internos y excepción segura',async({page})=>{
   await page.route('https://gumroad.com/js/gumroad.js',r=>r.abort());await page.goto('/blog/qa-article-fixture/');

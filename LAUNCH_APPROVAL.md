@@ -15,3 +15,9 @@ Esta lista no activa ventas ni autoriza acciones externas.
 | Landing Gumroad | docs/gumroad-landing.md | Autorizar autenticación y publicación después de aprobar edición | No bloquea; existe checkout estándar | Preview autenticado, sanitización, publicación y verificación |
 
 PUBLIC_INDEXABLE=true activa indexación, no aprueba artículos ni productos. Herramientas y artículos aprobados pueden lanzarse mientras Quick CRM continúa en borrador y sin ventas. No se necesitan videos, IDs de analítica ni nuevas decisiones técnicas para compilar.
+
+Revisión Quick CRM 3.9.0: ZIP inspeccionado estáticamente, manual presente, automatización confirmada. Sustituye el pendiente de recibir el ZIP. Condiciones para revisión en docs/quick-crm-condiciones.md. Venta bloqueada por modalidad de envío y aprobación comercial pendiente.
+
+Quick CRM: titular aprobó licencia, soporte, actualizaciones y devolución de docs/quick-crm-condiciones.md. Sustituye el pendiente de aprobación de esos textos. El ZIP 3.9.0 disponible confirma el lote completo y ejecuta clics automáticos. Falta revisar el nuevo archivo con confirmación individual y comprobar la entrega actualizada en Gumroad.
+
+Quick CRM 4.0.0 manual preparado en artifacts/Quick-CRM-Manual-4.0.0.zip fuera del sitio. Sustituye la descripción 3.9.0. Chromium con editor simulado verificó inserción, cancelación y cero clics de envío. Validación editorial correcta. Falta prueba en WhatsApp Web y sustitución del ZIP en Gumroad. Tras verificar entrega, marcar editionVerified y approved, status published, publishedAt real, noindex false, PUBLIC_PURCHASES_ENABLED=true y recompilar.
