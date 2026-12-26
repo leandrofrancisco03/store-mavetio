@@ -1,0 +1,31 @@
+{
+  "slug": "generador-slugs",
+  "title": "Generador de slugs",
+  "description": "Convierte un título en un slug con minúsculas, números y guiones. Normaliza acentos y elimina signos para preparar rutas claras y consistentes.",
+  "icon": "type",
+  "status": "published",
+  "instructions": [
+    "Escribe un título en español o con caracteres latinos.",
+    "Genera y revisa el slug.",
+    "Cópialo y comprueba que no exista otra página con esa misma ruta."
+  ],
+  "examples": [
+    "Cómo organizar clientes → como-organizar-clientes"
+  ],
+  "useCases": [
+    "Preparar nombres de artículos Markdown.",
+    "Mantener un criterio consistente al crear páginas."
+  ],
+  "faq": [
+    {
+      "question": "¿Cambiar el slug mejora automáticamente el SEO?",
+      "answer": "No. Una ruta clara ayuda a describir la página, pero cambiar una URL publicada exige revisar enlaces y preparar una redirección. No garantiza posiciones."
+    },
+    {
+      "question": "¿Admite todos los idiomas?",
+      "answer": "Esta herramienta conserva letras latinas ASCII y números tras normalizar acentos. Revisa títulos en otros alfabetos; no realiza traducción ni transliteración completa."
+    }
+  ],
+  "seoTitle": "Generador de slugs gratis | Mavetio",
+  "seoDescription": "Convierte un título en un slug con minúsculas, números y guiones. Normaliza acentos y elimina signos para preparar rutas claras y consistentes."
+}

@@ -1,0 +1,56 @@
+---
+const { slug } = Astro.props;
+const qr = slug === 'generador-qr';
+const json = slug === 'formateador-json';
+---
+<div class="card" data-extra-tool={slug}>
+<noscript><p class="notice">Activa JavaScript para procesar los datos localmente.</p></noscript>
+<form id="extra-form"><div class="field"><label for="extra-input">{qr ? 'Texto o URL para el QR' : json ? 'JSON que quieres validar' : 'Texto para convertir en slug'}</label><textarea id="extra-input" required maxlength={json ? 100000 : qr ? 1000 : 500} rows={json ? 10 : 4} spellcheck="false" placeholder={qr ? 'https://store.mavetio.com/' : json ? '{"nombre":"Mavetio","activo":true}' : 'Cómo organizar mis clientes'}/></div>
+{json && <div class="field"><label for="json-mode">Formato de salida</label><select id="json-mode"><option value="pretty">Legible (2 espacios)</option><option value="compact">Compacto</option></select></div>}
+<button class="btn btn-primary" type="submit">{qr ? 'Generar QR' : json ? 'Validar y formatear' : 'Generar slug'}</button></form>
+<p id="extra-error" role="alert" class="error"></p>
+{qr && <canvas id="qr-canvas" hidden aria-label="Código QR generado" role="img" style="max-width:100%;height:auto"/>}
+<div class="field"><label for="extra-output">Resultado</label><textarea id="extra-output" readonly rows={json ? 12 : 3}/></div>
+<div class="actions"><button class="btn" id="extra-copy" disabled>Copiar resultado</button>{(qr || json) && <button class="btn" id="extra-download" disabled>Descargar {qr ? 'PNG' : 'JSON'}</button>}</div>
+<p id="extra-status" role="status" class="small muted"></p><p class="small muted">Procesamiento local. No guardamos ni transmitimos el contenido introducido.</p>
+</div>
+<script>
+import { makeSlug, formatJson } from '../../lib/tools';
+import { track } from '../../lib/analytics/events';
+const root = document.querySelector<HTMLElement>('[data-extra-tool]');
+if (root) {
+  const slug = root.dataset.extraTool!;
+  const input = root.querySelector<HTMLTextAreaElement>('#extra-input')!;
+  const output = root.querySelector<HTMLTextAreaElement>('#extra-output')!;
+  const error = root.querySelector('#extra-error')!;
+  const status = root.querySelector('#extra-status')!;
+  const copy = root.querySelector<HTMLButtonElement>('#extra-copy')!;
+  const download = root.querySelector<HTMLButtonElement>('#extra-download');
+  const canvas = root.querySelector<HTMLCanvasElement>('#qr-canvas');
+  let revision = 0;
+  const clear = () => { revision++; output.value=''; copy.disabled=true; if(download) download.disabled=true; if(canvas) canvas.hidden=true; status.textContent=''; error.textContent=''; };
+  input.addEventListener('input',clear);
+  root.querySelector('#json-mode')?.addEventListener('change',clear);
+  root.querySelector('form')!.addEventListener('submit', async event => {
+    event.preventDefault();clear();const current=revision;const text=input.value;
+    try {
+      let result:string;
+      if(slug==='generador-qr') {
+        if(!text.trim() || new TextEncoder().encode(text).length>1500) throw new Error('Usa entre 1 y 1.500 bytes de texto (los emojis ocupan varios bytes).');
+        const { default:QRCode } = await import('qrcode');
+        if(current!==revision)return;
+        await QRCode.toCanvas(canvas!,text,{width:384,margin:4,errorCorrectionLevel:'M'});
+        if(current!==revision)return;
+        canvas!.hidden=false;result=text;
+      } else result=slug==='formateador-json' ? formatJson(text,root.querySelector<HTMLSelectElement>('#json-mode')!.value==='compact') : makeSlug(text);
+      output.value=result;copy.disabled=false;if(download)download.disabled=false;status.textContent='Resultado listo. Revísalo antes de utilizarlo.';track('tool_used',{tool_id:slug});
+    } catch(e) { if(current===revision) error.textContent=e instanceof Error?e.message:'No se pudo generar el resultado.'; }
+  });
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent='Resultado copiado.';}catch{output.focus();output.select();status.textContent='Copia la selección con Ctrl+C o el menú del dispositivo.';}});
+  download?.addEventListener('click',()=>{
+    const a=document.createElement('a');const isQR=slug==='generador-qr';
+    a.href=isQR ? canvas!.toDataURL('image/png') : URL.createObjectURL(new Blob([output.value],{type:'application/json'}));
+    a.download=isQR?'codigo-qr.png':'documento.json';a.click();if(!isQR)setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+}
+</script>

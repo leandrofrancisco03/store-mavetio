@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
+import ProductCard from '../../components/products/ProductCard.astro';
+import { catalog } from '../../lib/content/catalog';
+import { site } from '../../config/site';
+import { breadcrumbs, absolute } from '../../lib/seo/schema';
+const { products, reviewProducts, productCategories } = await catalog();
+---
+<BaseLayout title="Productos digitales para trabajar mejor | Mavetio" description="Explora software y recursos digitales con funciones, requisitos y condiciones claras. Encuentra herramientas de Mavetio para tu trabajo." noindex={!products.length} schemas={[{ '@type': 'CollectionPage', name: 'Productos digitales', url: absolute('/productos/') }, { '@type': 'ItemList', itemListElement: products.map((p,i) => ({ '@type':'ListItem', position:i+1, url:absolute(`/productos/${p.data.slug}/`) })) }, breadcrumbs([{name:'Inicio',path:'/'},{name:'Productos',path:'/productos/'}])]}>
+<div class="container"><div class="page-intro"><Breadcrumbs items={[{name:'Productos'}]}/><p class="eyebrow">Herramientas con propósito</p><h1>Tu trabajo, con menos fricción.</h1><p class="lead">Explora productos digitales con funciones concretas, requisitos visibles y condiciones claras antes de elegir.</p></div>
+{products.length > 0 && <div class="filters" aria-label="Filtrar productos"><button class="btn" data-filter="all" aria-pressed="true">Todos</button>{productCategories.map(c => <button class="btn" data-filter={c.data.slug} aria-pressed="false">{c.data.title}</button>)}</div>}
+{reviewProducts.length > 0 ? <div class="grid-3">{reviewProducts.map(p => <ProductCard product={p.data}/>)}</div> : <div class="empty-state"><h2>Estamos preparando el catálogo.</h2><p class="muted">Publicaremos cada producto cuando sus funciones, archivos y condiciones estén verificados. Mientras tanto, puedes utilizar nuestras herramientas gratuitas sin registro.</p><div class="actions"><a href="/herramientas/" class="btn btn-primary">Usar herramientas gratuitas</a><a href={`mailto:${site.email}`} class="btn">Consultar disponibilidad</a></div></div>}
+<section class="section prose"><h2>Antes de elegir una herramienta</h2><p>Define qué tarea quieres simplificar, comprueba la compatibilidad con tu equipo y revisa las condiciones de licencia. Cada ficha explica qué hace el producto, sus límites y el tipo de soporte disponible.</p><p>Cuando se habilite una compra, el procesamiento del pago y la entrega se realizarán mediante Gumroad. El precio y la modalidad se mostrarán antes de salir al checkout.</p></section></div>
+</BaseLayout>
+<script>
+document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.querySelectorAll<HTMLElement>('[data-catalog-item]').forEach(card => { card.hidden = b.dataset.filter !== 'all' && !card.dataset.category?.split(' ').includes(b.dataset.filter!); }); }));
+</script>

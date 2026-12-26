@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
+import FAQSection from '../../components/common/FAQSection.astro';
+import BuyButton from '../../components/checkout/BuyButton.astro';
+import ToolCard from '../../components/tools/ToolCard.astro';
+import ProductCard from '../../components/products/ProductCard.astro';
+import ArticleCard from '../../components/blog/ArticleCard.astro';
+import { catalog } from '../../lib/content/catalog';
+import { productPublic, canBuy, productPath } from '../../lib/content/policy';
+import { productJson, productMediaJson, breadcrumbs } from '../../lib/seo/schema';
+import { money } from '../../lib/utils/format';
+import { site } from '../../config/site';
+export async function getStaticPaths() { return (await catalog()).reviewProducts.map(product => ({ params:{slug:product.data.slug}, props:{product} })); }
+const { product } = Astro.props;
+const p = product.data;
+const { Content } = await render(product);
+const { products, articles, tools } = await catalog();
+const purchasable = canBuy(p, site.payment.enabled);
+---
+<BaseLayout title={p.seoTitle || p.name} description={p.seoDescription || p.shortDescription} canonical={p.canonical} image={p.ogImage} noindex={!productPublic(p) || p.noindex} schemas={[...(productPublic(p) ? [productJson(p), ...productMediaJson(p)] : []), breadcrumbs([{name:'Inicio',path:'/'},{name:'Productos',path:'/productos/'},{name:p.shortName || p.name,path:productPath(p)}])]}>
+<div class="container" data-view-product={productPublic(p) ? p.id : undefined} data-product-name={p.name} data-price={p.price} data-currency={p.currency}><div class="page-intro"><Breadcrumbs items={[{name:'Productos',path:'/productos/'},{name:p.shortName || p.name}]}/><p class="eyebrow">{p.brand} · {p.category}</p><h1>{p.id === 'quick-crm-whatsapp' ? 'CRM para WhatsApp Web con pago único' : p.name}</h1><p class="lead">{p.shortDescription}</p></div>
+<div class="product-layout"><div>
+{p.cover && <img class="product-cover" src={p.cover.src} alt={p.cover.alt} width={p.cover.width} height={p.cover.height} fetchpriority="high"/>}
+{p.gallery.length > 0 && <div class="grid-2">{p.gallery.map(img => <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy"/>)}</div>}
+<section class="prose"><h2>Más contexto, menos tareas repetidas</h2><ul>{p.benefits.map(item => <li>{item}</li>)}</ul><h2>Funciones principales</h2><ul>{p.features.map(item => <li>{item}</li>)}</ul><h2>Para quién está pensado</h2><p>{p.targetAudience.join(', ')}.</p><h2>Casos de uso</h2><ul>{p.useCases.map(item => <li>{item}</li>)}</ul></section>
+<div class="prose"><Content/></div>
+{p.video && <section class="section"><h2>Demostración del producto</h2><a class="btn" href={p.video.url} rel="noopener noreferrer" target="_blank">Ver demostración: {p.video.name}</a><p class="small muted">El video se abrirá en el sitio que lo aloja.</p></section>}
+<section class="prose"><h2>Requisitos y compatibilidad</h2><ul>{[...p.requirements,...p.compatibility].map(item => <li>{item}</li>)}</ul><h2>Instalación</h2><p>{p.installationType}</p><h2>Qué incluye</h2>{p.includedFiles.length ? <ul>{p.includedFiles.map(item => <li>{item}</li>)}</ul> : <p>La lista de archivos se confirmará con la edición comercial aprobada.</p>}<h2>Licencia y limitaciones</h2><p>{p.license}</p><ul>{p.limitations.map(item => <li>{item}</li>)}</ul><a href="/licencia-de-software/">Consultar condiciones de licencia</a></section>
+<FAQSection items={p.faq}/><div class="card"><h2 style="font-size:1.6rem">¿Encaja con tu forma de trabajar?</h2><p class="muted">Revisa los requisitos y resuelve tus dudas antes de decidir.</p><div class="actions"><BuyButton productId={p.id} placement="product-bottom"/><a class="btn" href={`mailto:${p.supportEmail || site.email}`}>Consultar al equipo</a></div></div>
+</div><aside class="card purchase-card"><span class="tag">{p.pricingType === 'one-time' ? 'Pago único · Sin mensualidad' : p.pricingType === 'free' ? 'Recurso gratuito' : 'Suscripción'}</span><h2 style="font-size:1.5rem;margin-top:20px">{p.shortName || p.name}</h2>{p.priceVerified ? <p class="price" data-product-price={p.price}>{money(p.price, p.currency)} <small>USD</small></p> : <p class="notice">Precio y edición pendientes de confirmación. La venta permanece deshabilitada.</p>}<div class="actions"><BuyButton productId={p.id} placement="product-sidebar"/></div><p class="small muted">{purchasable ? 'Pago y entrega mediante Gumroad. Revisa el importe final y las condiciones en el checkout.' : 'Todavía no aceptamos compras de este producto desde Mavetio Store.'}</p><p class="small"><a class="text-link" href="/politica-de-reembolsos/">Condiciones de reembolso</a></p><p class="small"><a href="/soporte/">Ayuda con instalación y compra</a></p></aside></div>
+{tools.some(t => p.relatedTools.includes(t.data.slug)) && <section class="section"><h2>Herramientas que complementan tu trabajo</h2><div class="grid-3">{tools.filter(t => p.relatedTools.includes(t.data.slug)).map(t => <ToolCard tool={t.data}/>)}</div></section>}
+{articles.some(a => p.relatedArticles.includes(a.data.slug)) && <section class="section"><h2>Aprende a organizar tu trabajo</h2><div class="grid-3">{articles.filter(a => p.relatedArticles.includes(a.data.slug)).map(a => <ArticleCard article={a.data}/>)}</div></section>}
+{products.some(a => p.relatedProducts.includes(a.data.id)) && <section class="section"><h2>Productos relacionados</h2><div class="grid-3">{products.filter(a => p.relatedProducts.includes(a.data.id)).map(a => <ProductCard product={a.data}/>)}</div></section>}
+</div>{purchasable && <div class="mobile-buy"><strong>{money(p.price, p.currency)}</strong><BuyButton productId={p.id} placement="mobile-sticky"/></div>}
+</BaseLayout>

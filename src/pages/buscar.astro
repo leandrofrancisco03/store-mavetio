@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Buscar productos, herramientas y artículos | Mavetio" description="Busca en el contenido público de Mavetio Store: productos, herramientas gratuitas, categorías y artículos revisados." noindex><div class="container"><div class="page-intro"><p class="eyebrow">Encuentra lo que necesitas</p><h1>Una búsqueda, menos vueltas.</h1><p class="lead">Explora productos, artículos y herramientas publicados.</p></div><form id="search-form" role="search" style="max-width:760px"><div class="field"><label for="search-query">¿Qué quieres encontrar?</label><input type="search" id="search-query" placeholder="Prueba con WhatsApp, UTM o SEO" autocomplete="off" maxlength="120"/></div><button type="submit" class="btn btn-primary">Buscar</button></form><p id="search-status" role="status" class="muted" style="margin-top:24px">Escribe al menos dos caracteres.</p><div id="search-results" class="search-results" style="max-width:760px"></div><noscript><p>Activa JavaScript para buscar o explora <a class="text-link" href="/herramientas/">todas las herramientas</a>.</p></noscript></div></BaseLayout>
+<script>
+import { track } from '../lib/analytics/events';
+type Entry = {title:string;description:string;path:string;type:string};
+let index: Entry[] | undefined;
+const form = document.querySelector<HTMLFormElement>('#search-form')!;
+const input = document.querySelector<HTMLInputElement>('#search-query')!;
+const results = document.querySelector('#search-results')!;
+const status = document.querySelector('#search-status')!;
+const normalize = (s:string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+form.addEventListener('submit', async event => { event.preventDefault(); results.replaceChildren(); const q = normalize(input.value.trim()); if(q.length<2){status.textContent='Escribe al menos dos caracteres.';return;}status.textContent='Buscando…';try { if(!index){const response=await fetch('/search-index.json');if(!response.ok)throw new Error();index=await response.json() as Entry[];}const matches=index.filter(e=>q.split(/\s+/).every(word=>normalize(`${e.title} ${e.description} ${e.type}`).includes(word)));status.textContent=matches.length?`${matches.length} resultado${matches.length===1?'':'s'}.`:'No encontramos resultados. Prueba con otra palabra o explora las herramientas.';for(const e of matches.slice(0,30)){const a=document.createElement('a');a.href=e.path;a.className='card card-link';const tag=document.createElement('span');tag.className='tag';tag.textContent=e.type;const h=document.createElement('h2');h.style.fontSize='1.35rem';h.style.marginTop='16px';h.textContent=e.title;const p=document.createElement('p');p.textContent=e.description;a.append(tag,h,p);results.append(a);}track('search',{result_count:matches.length});}catch{status.textContent='No pudimos cargar la búsqueda. Inténtalo de nuevo o utiliza la navegación.';}});
+</script>

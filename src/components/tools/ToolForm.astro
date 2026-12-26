@@ -1,0 +1,33 @@
+---
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+<div class="card" data-tool={slug}>
+<noscript><p class="notice">Esta herramienta necesita JavaScript para calcular localmente. No enviamos tus datos a un servidor.</p></noscript>
+{slug === 'generador-enlaces-whatsapp' && <form id="tool-form"><div class="field"><label for="phone">Número con código de país</label><input id="phone" name="phone" type="tel" placeholder="+51 900 000 000" autocomplete="off" maxlength="30" required/><small class="muted">Incluye el código internacional. Comprobamos el formato, no si el número tiene una cuenta.</small></div><div class="field"><label for="message">Mensaje inicial (opcional)</label><textarea id="message" name="message" maxlength="3000" placeholder="Hola, me gustaría conocer más sobre…"/></div><button class="btn btn-primary" type="submit">Generar enlace</button></form>}
+{slug === 'generador-utm' && <form id="tool-form"><div class="field"><label for="url">URL de destino</label><input id="url" name="url" type="url" placeholder="https://tusitio.com/recurso/" maxlength="4000" required/></div><div class="grid-2"><div class="field"><label for="source">Fuente *</label><input id="source" name="source" placeholder="newsletter" maxlength="150" required/></div><div class="field"><label for="medium">Medio *</label><input id="medium" name="medium" placeholder="email" maxlength="150" required/></div></div><div class="field"><label for="campaign">Campaña *</label><input id="campaign" name="campaign" placeholder="lanzamiento-diciembre" maxlength="150" required/></div><div class="grid-2"><div class="field"><label for="term">Término (opcional)</label><input id="term" name="term" maxlength="150"/></div><div class="field"><label for="content">Contenido (opcional)</label><input id="content" name="content" maxlength="150"/></div></div><button class="btn btn-primary" type="submit">Crear URL con UTM</button></form>}
+{slug === 'contador-caracteres-seo' && <div><div class="field"><label for="seo-title">Título de la página</label><input id="seo-title" maxlength="500" placeholder="Un título claro para tu página"/></div><div class="field"><label for="seo-description">Metadescripción</label><textarea id="seo-description" maxlength="5000" placeholder="Describe qué encontrará la persona al visitar tu página."/></div><div class="metrics" aria-live="polite"><div class="metric"><strong id="title-count">0</strong><span>Caracteres del título</span></div><div class="metric"><strong id="description-count">0</strong><span>Caracteres de descripción</span></div><div class="metric"><strong id="word-count">0</strong><span>Palabras en total</span></div></div><p id="seo-advice" class="small muted">Como referencia editorial: 45–65 caracteres en títulos y 120–160 en descripciones. No son límites de Google.</p><div class="tool-output"><p class="small muted">Vista orientativa del texto · No reproduce un resultado real</p><h3 id="serp-title">Tu título aparecerá aquí</h3><p id="serp-description">Tu descripción aparecerá aquí.</p></div></div>}
+{slug !== 'contador-caracteres-seo' && <div style="margin-top:24px"><p id="tool-error" class="error" role="alert"></p><label for="tool-output" class="small">Enlace generado</label><textarea id="tool-output" class="tool-output" readonly aria-live="polite" placeholder="Tu enlace aparecerá aquí"/><div class="actions"><button id="copy-result" type="button" class="btn" disabled>Copiar enlace</button></div><p id="copy-status" role="status" class="small muted"></p></div>}
+<p class="small muted" style="margin-top:24px">Se procesa en tu navegador. Los datos no se guardan ni se envían a Mavetio.</p>
+</div>
+<script>
+import { whatsappLink, utmLink, countText } from '../../lib/tools';
+import { track } from '../../lib/analytics/events';
+const tool = document.querySelector<HTMLElement>('[data-tool]');
+const slug = tool?.dataset.tool;
+if (slug === 'contador-caracteres-seo') {
+  const title = document.querySelector<HTMLInputElement>('#seo-title')!;
+  const description = document.querySelector<HTMLTextAreaElement>('#seo-description')!;
+  let tracked = false;
+  const update = () => { document.querySelector('#title-count')!.textContent = String(countText(title.value).characters); document.querySelector('#description-count')!.textContent = String(countText(description.value).characters); document.querySelector('#word-count')!.textContent = String(countText(`${title.value} ${description.value}`).words); document.querySelector('#serp-title')!.textContent = title.value || 'Tu título aparecerá aquí'; document.querySelector('#serp-description')!.textContent = description.value || 'Tu descripción aparecerá aquí.'; if (!tracked && (title.value || description.value)) { track('tool_used', { tool_id: slug }); tracked = true; } };
+  title.addEventListener('input', update); description.addEventListener('input', update);
+} else if (tool) {
+  const form = document.querySelector<HTMLFormElement>('#tool-form')!;
+  const output = document.querySelector<HTMLTextAreaElement>('#tool-output')!;
+  const error = document.querySelector('#tool-error')!;
+  const copy = document.querySelector<HTMLButtonElement>('#copy-result')!;
+  const status = document.querySelector('#copy-status')!;
+  form.addEventListener('submit', event => { event.preventDefault(); error.textContent = ''; status.textContent = ''; const data = new FormData(form); const v = (key: string) => String(data.get(key) || ''); try { output.value = slug === 'generador-enlaces-whatsapp' ? whatsappLink(v('phone'), v('message')) : utmLink(v('url'), { source: v('source'), medium: v('medium'), campaign: v('campaign'), term: v('term'), content: v('content') }); copy.disabled = false; track('tool_used', { tool_id: slug }); } catch (e) { error.textContent = e instanceof Error ? e.message : 'Revisa los datos.'; output.value = ''; copy.disabled = true; } });
+  copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(output.value); status.textContent = 'Enlace copiado.'; } catch { output.focus(); output.select(); status.textContent = 'Seleccionamos el enlace. Copia con Ctrl+C o el menú de tu dispositivo.'; } });
+}
+</script>

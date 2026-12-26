@@ -1,0 +1,4 @@
+# Redirecciones internas permanentes, sin modificar DNS.
+/tienda /productos/ 301
+/herramientas-gratis /herramientas/ 301
+/politica-privacidad /privacidad/ 301

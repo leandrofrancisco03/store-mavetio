@@ -1,0 +1,6 @@
+<progress class="reading-progress" id="reading-progress" max="100" value="0" aria-label="Progreso de lectura" hidden/>
+<script>
+const progress = document.querySelector<HTMLProgressElement>('#reading-progress');
+const article = document.querySelector<HTMLElement>('#article-body');
+if (progress && article) { progress.hidden = false; const update = () => { const rect = article.getBoundingClientRect(); progress.value = Math.min(100, Math.max(0, (-rect.top / Math.max(1, rect.height - innerHeight)) * 100)); }; addEventListener('scroll', update, { passive: true }); update(); }
+</script>

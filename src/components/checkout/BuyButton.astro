@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import { paymentFor } from '../../lib/payments/provider';
+import { site } from '../../config/site';
+interface Props { productId: string; text?: string; variant?: 'primary' | 'secondary'; mode?: 'direct' | 'overlay'; placement?: string; available?: boolean }
+const { productId, text, variant = 'primary', mode, placement = 'product', available = true } = Astro.props;
+const entry = (await getCollection('products')).find(p => p.data.id === productId);
+if (!entry) throw new Error(`Producto desconocido: ${productId}`);
+const p = entry.data;
+const payment = paymentFor(p, site);
+const overlay = mode ? mode === 'overlay' && !p.checkoutUrlOverride : payment.overlay;
+---
+{payment.enabled && available ? <a class:list={['btn', { 'btn-primary': variant === 'primary' }]} href={payment.href} data-product-id={p.id} data-product-name={p.name} data-price={p.price} data-currency={p.currency} data-category={p.category} data-placement={placement} data-checkout-mode={overlay ? 'overlay' : 'direct'} data-gumroad-single-product={overlay ? 'true' : undefined} rel="noopener noreferrer">{text || (p.pricingType === 'free' ? 'Obtener gratis' : 'Comprar ahora')}</a> : <span class="tag" role="status">{p.status === 'unavailable' ? 'Temporalmente no disponible' : 'Venta aún no habilitada'}</span>}

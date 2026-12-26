@@ -1,0 +1,21 @@
+---
+import { navigation } from '../../config/navigation';
+import Icon from '../ui/Icon.astro';
+const active = (path: string) => Astro.url.pathname.startsWith(path);
+---
+<header class="site-header"><div class="container header-inner">
+  <a href="/" class="wordmark" aria-label="Mavetio Store, inicio"><svg class="brand-symbol" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 27V6l13 13L29 6v21" stroke="currentColor" stroke-width="3"/><path d="m10 27 6-6 6 6" stroke="#0891b2" stroke-width="3"/></svg><span><span class="brand-name">mavetio</span>{" "}<span class="brand-store">STORE</span></span></a>
+  <nav class="desktop-nav" aria-label="Navegación principal">{navigation.map(item => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}</nav>
+  <div class="header-controls"><a href="/buscar/" class="icon-button" aria-label="Buscar en Mavetio"><Icon name="search"/></a><button class="icon-button" id="theme-toggle" type="button" aria-label="Cambiar tema" aria-pressed="false" hidden><Icon name="moon"/></button></div>
+  <details class="mobile-menu"><summary>Menú</summary><nav aria-label="Navegación móvil">{navigation.map(item => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}<a href="/contacto/">Contacto</a></nav></details>
+</div></header>
+<script>
+const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+if (button) {
+  button.hidden = false;
+  const update = () => { const dark = document.documentElement.dataset.theme === 'dark'; button.setAttribute('aria-pressed', String(dark)); button.setAttribute('aria-label', dark ? 'Activar tema claro' : 'Activar tema oscuro'); };
+  update();
+  button.addEventListener('click', () => { const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('mavetio-theme', theme); } catch { /* Storage opcional */ } update(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { try { if (localStorage.getItem('mavetio-theme')) return; } catch { /* Storage opcional */ } document.documentElement.dataset.theme = e.matches ? 'dark' : 'light'; update(); });
+}
+</script>

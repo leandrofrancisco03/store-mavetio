@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/products/ProductCard.astro';
+import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
+import { catalog } from '../../lib/content/catalog';
+import { absolute } from '../../lib/seo/schema';
+export async function getStaticPaths() { return (await catalog()).productCategories.map(category => ({params:{slug:category.data.slug},props:{category}})); }
+const c = Astro.props.category.data;
+const products = (await catalog()).products.filter(p => p.data.category === c.slug || p.data.subcategory === c.slug);
+---
+<BaseLayout title={c.seoTitle || `${c.title}: productos digitales`} description={c.seoDescription || c.description} noindex={c.noindex} schemas={[{'@type':'CollectionPage',name:c.title,url:absolute(`/categorias/${c.slug}/`)}]}><div class="container"><div class="page-intro"><Breadcrumbs items={[{name:'Categorías',path:'/categorias/'},{name:c.title}]}/><h1>{c.title}</h1><p class="lead">{c.description}</p></div><div class="grid-3">{products.map(p => <ProductCard product={p.data}/>)}</div></div></BaseLayout>

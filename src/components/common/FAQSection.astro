@@ -1,0 +1,4 @@
+---
+interface Props { items: { question: string; answer: string }[] }
+---
+{Astro.props.items.length > 0 && <section class="section"><h2>Preguntas frecuentes</h2>{Astro.props.items.map(item => <details class="faq"><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>}

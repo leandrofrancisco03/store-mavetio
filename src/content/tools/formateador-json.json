@@ -1,0 +1,31 @@
+{
+  "slug": "formateador-json",
+  "title": "Formateador y validador JSON",
+  "description": "Valida la sintaxis de un documento JSON, aplica sangría o compacta el resultado y descarga el archivo. Todo se procesa localmente en el navegador.",
+  "icon": "type",
+  "status": "published",
+  "instructions": [
+    "Pega JSON estándar de hasta 100.000 caracteres.",
+    "Elige salida legible o compacta y valida.",
+    "Revisa el resultado, cópialo o descarga el archivo."
+  ],
+  "examples": [
+    "{\"producto\":\"Plantilla\",\"activo\":true}"
+  ],
+  "useCases": [
+    "Revisar datos de un workflow antes de integrarlos.",
+    "Leer una respuesta de API sin enviarla a otro servicio."
+  ],
+  "faq": [
+    {
+      "question": "¿Valida el esquema de una API?",
+      "answer": "No. Comprueba sintaxis JSON; no demuestra que los campos cumplan un contrato o que la información sea correcta."
+    },
+    {
+      "question": "¿Conserva números grandes y claves duplicadas?",
+      "answer": "Utiliza JSON.parse de JavaScript: números fuera de la precisión segura pueden redondearse y claves duplicadas conservan el último valor. Usa cadenas para identificadores largos; no lo uses para normalizar documentos firmados."
+    }
+  ],
+  "seoTitle": "Formateador y validador JSON gratis | Mavetio",
+  "seoDescription": "Valida la sintaxis de un documento JSON, aplica sangría o compacta el resultado y descarga el archivo. Todo se procesa localmente en el navegador."
+}

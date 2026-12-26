@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/common/Breadcrumbs.astro';
+import ArticleCard from '../../../components/blog/ArticleCard.astro';
+import { catalog } from '../../../lib/content/catalog';
+export async function getStaticPaths() { return (await catalog()).blogCategories.map(category => ({params:{slug:category.data.slug},props:{category}})); }
+const c = Astro.props.category.data;
+const articles = (await catalog()).articles.filter(a => a.data.category === c.slug);
+---
+<BaseLayout title={`${c.title}: guías y recursos`} description={c.description} noindex={c.noindex}><div class="container"><div class="page-intro"><Breadcrumbs items={[{name:'Blog',path:'/blog/'},{name:c.title}]}/><h1>{c.title}</h1><p class="lead">{c.description}</p></div><div class="grid-3">{articles.map(a => <ArticleCard article={a.data}/>)}</div></div></BaseLayout>

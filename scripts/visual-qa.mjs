@@ -1,0 +1,12 @@
+import { chromium } from '@playwright/test';
+import { mkdir,writeFile } from 'node:fs/promises';
+await mkdir('artifacts',{recursive:true});
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+await page.goto('http://127.0.0.1:4321/');await page.screenshot({path:'artifacts/home-desktop.png',fullPage:true});
+await page.getByRole('button',{name:'Activar tema oscuro'}).click();await page.screenshot({path:'artifacts/home-dark.png',fullPage:true});
+await page.setViewportSize({width:390,height:844});await page.screenshot({path:'artifacts/home-mobile.png',fullPage:true});
+await page.goto('http://127.0.0.1:4321/herramientas/generador-utm/');await page.screenshot({path:'artifacts/tool-mobile.png',fullPage:true});
+await writeFile('artifacts/visual-qa.json',JSON.stringify({screenshots:['home-desktop.png','home-dark.png','home-mobile.png','tool-mobile.png'],viewportWidths:[1440,390]},null,2));
+await browser.close();
+console.log('Capturas de revisión guardadas en artifacts/.');

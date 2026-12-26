@@ -1,0 +1,18 @@
+---
+import '../styles/global.css';
+import SEOHead from '../components/seo/SEOHead.astro';
+import Header from '../components/navigation/Header.astro';
+import Footer from '../components/navigation/Footer.astro';
+import Analytics from '../components/common/Analytics.astro';
+import { site } from '../config/site';
+import type { JsonLd } from '../lib/seo/schema';
+interface Props { title: string; description?: string; noindex?: boolean; canonical?: string; image?: string; type?: 'website' | 'article'; schemas?: JsonLd[]; publishedAt?: Date; updatedAt?: Date }
+---
+<!doctype html><html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#080d17"/><link rel="icon" type="image/svg+xml" href="/icons/favicon.svg"/>
+<script is:inline>try{const t=localStorage.getItem('mavetio-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
+<SEOHead {...Astro.props}/></head><body data-content-indexable={String(!Astro.props.noindex)}><a href="#contenido" class="skip-link">Saltar al contenido</a>{site.preview && <div class="review-banner">Vista de revisión local · Contenido pendiente · Compras sujetas a verificación</div>}<Header/><main id="contenido" tabindex="-1"><slot/></main><Footer/><Analytics/>
+<script>
+// Cargar una sola vez y únicamente si existe un botón Overlay habilitado.
+if (document.querySelector('[data-checkout-mode="overlay"]')) { const s = document.createElement('script'); s.src = 'https://gumroad.com/js/gumroad.js'; s.async = true; document.body.append(s); }
+</script>
+</body></html>

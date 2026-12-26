@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleCard from '../../../components/blog/ArticleCard.astro';
+import { catalog } from '../../../lib/content/catalog';
+export async function getStaticPaths() { const all = (await catalog()).reviewArticles; return Array.from({length:Math.max(0,Math.ceil(all.length/12)-1)},(_,i) => ({params:{page:String(i+2)},props:{articles:all.slice((i+1)*12,(i+2)*12),current:i+2,total:Math.ceil(all.length/12)}})); }
+const {articles,current,total} = Astro.props;
+---
+<BaseLayout title={`Blog de Mavetio · Página ${current}`} description={`Continúa explorando guías y recursos de Mavetio. Página ${current} del archivo editorial.`} noindex><div class="container"><div class="page-intro"><h1>Blog · Página {current}</h1></div><div class="grid-3">{articles.map(a => <ArticleCard article={a.data}/>)}</div><nav class="pagination" aria-label="Paginación"><a class="btn" href={current===2?'/blog/':`/blog/pagina/${current-1}/`}>Página anterior</a>{current < total && <a class="btn" href={`/blog/pagina/${current+1}/`}>Siguiente página</a>}</nav></div></BaseLayout>

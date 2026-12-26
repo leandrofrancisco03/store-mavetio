@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
+import FAQSection from '../../components/common/FAQSection.astro';
+import ToolForm from '../../components/tools/ToolForm.astro';
+import ExtraToolForm from '../../components/tools/ExtraToolForm.astro';
+import ProductCTA from '../../components/products/ProductCTA.astro';
+import ArticleCard from '../../components/blog/ArticleCard.astro';
+import { catalog } from '../../lib/content/catalog';
+import { absolute, breadcrumbs } from '../../lib/seo/schema';
+export async function getStaticPaths() { return (await catalog()).tools.map(tool => ({params:{slug:tool.data.slug},props:{tool}})); }
+const t = Astro.props.tool.data;
+const { articles } = await catalog();
+---
+<BaseLayout title={t.seoTitle || t.title} description={t.seoDescription || t.description} noindex={t.noindex} schemas={[{ '@type':'WebApplication', '@id':absolute(`/herramientas/${t.slug}/#application`), name:t.title, url:absolute(`/herramientas/${t.slug}/`), description:t.description, applicationCategory:'UtilitiesApplication', operatingSystem:'Navegador web con JavaScript', offers:{'@type':'Offer',price:0,priceCurrency:'USD'} },breadcrumbs([{name:'Inicio',path:'/'},{name:'Herramientas',path:'/herramientas/'},{name:t.title,path:`/herramientas/${t.slug}/`}])]}><div class="container"><div class="page-intro"><Breadcrumbs items={[{name:'Herramientas',path:'/herramientas/'},{name:t.title}]}/><p class="eyebrow">Gratis · Sin registro · En tu navegador</p><h1>{t.title}</h1><p class="lead">{t.description}</p></div><div class="tool-layout">{["generador-qr","formateador-json","generador-slugs"].includes(t.slug) ? <ExtraToolForm slug={t.slug}/> : <ToolForm slug={t.slug}/> }<aside class="card prose"><h2 style="font-size:1.5rem;margin-top:0">Cómo usarla</h2><ol>{t.instructions.map(i => <li>{i}</li>)}</ol><h3>Un ejemplo para empezar</h3>{t.examples.map(e => <p>{e}</p>)}</aside></div><section class="section prose"><h2>Cuándo puede ayudarte</h2><ul>{t.useCases.map(u => <li>{u}</li>)}</ul><p>Revisa el resultado antes de usarlo en una publicación. No incluyas datos personales que no quieras compartir y conserva nombres consistentes en tus materiales.</p></section><FAQSection items={t.faq}/>{t.relatedProductIds.map(id => <ProductCTA productId={id}/>)}{articles.some(a => t.relatedArticleIds.includes(a.data.slug)) && <section class="section"><h2>Lecturas relacionadas</h2><div class="grid-3">{articles.filter(a => t.relatedArticleIds.includes(a.data.slug)).map(a => <ArticleCard article={a.data}/>)}</div></section>}</div></BaseLayout>

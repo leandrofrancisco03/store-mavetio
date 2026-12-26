@@ -1,0 +1,6 @@
+---
+import Icon from '../ui/Icon.astro';
+interface Props { tool: { slug: string; title: string; description: string; icon: string } }
+const { tool } = Astro.props;
+---
+<a class="card card-link" href={`/herramientas/${tool.slug}/`}><div class="icon-box"><Icon name={tool.icon}/></div><h3>{tool.title}</h3><p>{tool.description}</p><span class="text-link">Abrir herramienta</span></a>

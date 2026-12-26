@@ -1,0 +1,9 @@
+---
+import type { Product } from '../../lib/content/schemas';
+import { productPath } from '../../lib/content/policy';
+import { money } from '../../lib/utils/format';
+import Icon from '../ui/Icon.astro';
+interface Props { product: Product }
+const p = Astro.props.product;
+---
+<article class="card" data-catalog-item data-category={[p.category,p.subcategory].filter(Boolean).join(' ')}><a href={productPath(p)} data-select-product={p.id} data-product-name={p.name} data-price={p.priceVerified ? p.price : undefined} data-currency={p.currency} data-category={p.category}>{p.cover ? <img src={p.cover.src} alt={p.cover.alt} width={p.cover.width} height={p.cover.height} loading="lazy" class="product-cover"/> : <div class="icon-box"><Icon name="box"/></div>}<span class="tag">{p.pricingType === 'one-time' ? 'Pago único' : p.pricingType === 'free' ? 'Gratis' : 'Suscripción'}</span><h2 style="font-size:1.5rem;margin-top:18px">{p.shortName || p.name}</h2><p>{p.shortDescription}</p>{p.priceVerified && <strong>{money(p.price, p.currency)}</strong>}<p class="text-link" style="margin-top:18px">Ver características</p></a></article>

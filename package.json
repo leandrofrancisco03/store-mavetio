@@ -1,0 +1,61 @@
+{
+  "name": "mavetio-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "npm run content:validate && astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "astro check",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "seo:check": "node scripts/audit.mjs",
+    "links:check": "node scripts/audit.mjs --links",
+    "content:validate": "tsx scripts/validate-content.ts",
+    "build:review": "cross-env CONTENT_PREVIEW=true npm run build",
+    "verify": "npm run check && npm run lint && npm run test && npm run build && npm run seo:check",
+    "test:integration": "node scripts/test-integration.mjs",
+    "launch:check": "tsx scripts/launch-check.ts",
+    "dev:review": "cross-env CONTENT_PREVIEW=true astro dev --host 127.0.0.1",
+    "build:production": "cross-env PUBLIC_INDEXABLE=true CONTENT_PREVIEW=false npm run build"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "qrcode": "^1.5.4",
+    "rehype-raw": "^7.0.0",
+    "rehype-sanitize": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/qrcode": "^1.5.6",
+    "cheerio": "^1.2.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^1.7.0",
+    "globals": "^17.15.0",
+    "gray-matter": "^4.0.3",
+    "lighthouse": "^13.8.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
+  }
+}

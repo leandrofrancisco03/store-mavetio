@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
+import ArticleCard from '../../components/blog/ArticleCard.astro';
+import { catalog } from '../../lib/content/catalog';
+const { articles, reviewArticles, blogCategories } = await catalog();
+---
+<BaseLayout title="Blog: guías de herramientas y productividad | Mavetio" description="Guías prácticas sobre organización de clientes, productividad y herramientas digitales. Contenido con pasos claros, contexto y límites explicados." noindex={!articles.length}><div class="container"><div class="page-intro"><Breadcrumbs items={[{name:'Blog'}]}/><p class="eyebrow">Ideas que se convierten en acciones</p><h1>Trabajar mejor también se aprende.</h1><p class="lead">Guías para organizar tus procesos y elegir herramientas con criterio. Explicaciones concretas, sin promesas imposibles.</p></div>{blogCategories.length > 0 && <nav class="filters" aria-label="Categorías del blog">{blogCategories.map(c => <a class="btn" href={`/blog/categoria/${c.data.slug}/`}>{c.data.title}</a>)}</nav>}{reviewArticles.length ? <><div class="grid-3">{reviewArticles.slice(0,12).map(a => <ArticleCard article={a.data}/>)}</div>{reviewArticles.length > 12 && <nav class="pagination" aria-label="Paginación"><a class="btn" href="/blog/pagina/2/">Siguiente página</a></nav>}</> : <div class="empty-state"><h2>Las primeras guías están en preparación.</h2><p class="muted">Revisamos cada artículo antes de publicarlo para ofrecer instrucciones útiles y fuentes contrastables. Mientras tanto, puedes explorar los recursos gratuitos y sus instrucciones.</p><a class="btn btn-primary" href="/recursos-gratuitos/">Explorar recursos</a></div>}</div></BaseLayout>

@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
+import { catalog } from '../../lib/content/catalog';
+const { productCategories } = await catalog();
+---
+<BaseLayout title="Categorías de productos digitales | Mavetio" description="Encuentra herramientas digitales por categoría. Explora las áreas del catálogo que cuentan con productos aprobados y disponibles para consultar." noindex={!productCategories.length}><div class="container"><div class="page-intro"><Breadcrumbs items={[{name:'Categorías'}]}/><h1>Encuentra tu área de trabajo.</h1><p class="lead">Las categorías reúnen productos con necesidades y requisitos relacionados.</p></div>{productCategories.length ? <div class="grid-3">{productCategories.map(c => <a class="card card-link" href={`/categorias/${c.data.slug}/`}><h2 style="font-size:1.5rem">{c.data.title}</h2><p>{c.data.description}</p></a>)}</div> : <div class="empty-state"><h2>Las categorías llegarán con los productos.</h2><p class="muted">Mostraremos cada área cuando tenga productos aprobados para consultar. Por ahora, explora las utilidades que ya puedes usar.</p><a class="btn btn-primary" href="/herramientas/">Ver herramientas gratuitas</a></div>}</div></BaseLayout>

@@ -1,0 +1,4 @@
+---
+interface Props { pros: string[]; cons: string[] }
+---
+<div class="grid-2"><section class="card"><h3>Ventajas</h3><ul>{Astro.props.pros.map(t => <li>{t}</li>)}</ul></section><section class="card"><h3>Limitaciones</h3><ul>{Astro.props.cons.map(t => <li>{t}</li>)}</ul></section></div>

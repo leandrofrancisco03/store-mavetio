@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import { productPublic, productPath } from '../../lib/content/policy';
+import BuyButton from '../checkout/BuyButton.astro';
+import { money } from '../../lib/utils/format';
+interface Props { productId: string; title?: string }
+const { productId, title } = Astro.props;
+const p = (await getCollection('products')).find(p => p.data.id === productId)?.data;
+if (!p) throw new Error(`ID de CTA desconocido: ${productId}`);
+---
+{productPublic(p) && <aside class="card" style="margin-block:30px"><p class="eyebrow">Producto relacionado</p><h2>{title || p.shortName || p.name}</h2><p>{p.shortDescription}</p>{p.priceVerified && <p>{money(p.price, p.currency)}</p>}<div class="actions"><a class="btn" href={productPath(p)} data-article-cta={p.id}>Ver características</a><BuyButton productId={p.id} placement="article"/></div></aside>}

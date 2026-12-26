@@ -1,0 +1,8 @@
+---
+import { absolute } from '../../lib/seo/schema';
+---
+<div class="actions"><button class="btn" id="share-article" type="button" data-url={absolute(Astro.url.pathname)} hidden>Copiar enlace del artículo</button><span id="share-status" role="status" class="small muted"></span></div>
+<script>
+const button = document.querySelector<HTMLButtonElement>('#share-article');
+if (button) { button.hidden = false; button.addEventListener('click', async () => { const url = button.dataset.url!; try { await navigator.clipboard.writeText(url); document.querySelector('#share-status')!.textContent = 'Enlace copiado.'; } catch { document.querySelector('#share-status')!.textContent = url; } }); }
+</script>

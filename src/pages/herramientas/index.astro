@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
+import ToolCard from '../../components/tools/ToolCard.astro';
+import { catalog } from '../../lib/content/catalog';
+const { tools } = await catalog();
+---
+<BaseLayout title="Herramientas gratuitas online, sin registro | Mavetio" description="Genera enlaces de WhatsApp y parámetros UTM, o cuenta caracteres SEO. Herramientas gratuitas que procesan tus datos en el navegador."><div class="container"><div class="page-intro"><Breadcrumbs items={[{name:'Herramientas gratuitas'}]}/><p class="eyebrow">Abre, resuelve, continúa</p><h1>Pequeñas herramientas.<br/>Grandes atajos.</h1><p class="lead">Resuelve tareas concretas sin instalar nada ni crear una cuenta. Elige lo que necesitas y empieza.</p></div><div class="grid-3">{tools.map(t => <ToolCard tool={t.data}/>)}</div><section class="section prose"><h2>Tu información se queda contigo</h2><p>Estas utilidades funcionan directamente en tu navegador. Los textos, números y URLs introducidos no se envían a Mavetio ni se almacenan en nuestros servidores. Si copias y compartes un enlace, los datos incluidos en él serán visibles para quien lo reciba.</p><h2>Resultados útiles, con límites claros</h2><p>El generador de WhatsApp valida el formato del número, el contador SEO ofrece referencias editoriales y el generador UTM organiza parámetros. Ninguno garantiza entregas, posicionamiento ni atribución de ventas. Cada herramienta explica su alcance y cómo comprobar el resultado.</p></section></div></BaseLayout>

@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
+import FAQSection from '../../components/common/FAQSection.astro';
+import TableOfContents from '../../components/blog/TableOfContents.astro';
+import SourcesList from '../../components/blog/SourcesList.astro';
+import ReadingProgress from '../../components/blog/ReadingProgress.astro';
+import ShareArticle from '../../components/blog/ShareArticle.astro';
+import ProductCTA from '../../components/products/ProductCTA.astro';
+import ArticleCard from '../../components/blog/ArticleCard.astro';
+import ToolCard from '../../components/tools/ToolCard.astro';
+import { catalog } from '../../lib/content/catalog';
+import { articlePublic, articlePath } from '../../lib/content/policy';
+import { articleJson, breadcrumbs } from '../../lib/seo/schema';
+import { formatDate, readingMinutes } from '../../lib/utils/format';
+export async function getStaticPaths() { return (await catalog()).reviewArticles.map(article => ({params:{slug:article.data.slug},props:{article}})); }
+const { article } = Astro.props; const a = article.data;
+const { Content, headings } = await render(article);
+const { articles, tools, authors, blogCategories } = await catalog();
+const author = authors.find(author => author.id === a.author)?.data;
+const category = blogCategories.find(c => c.data.slug === a.category);
+---
+<BaseLayout title={a.seoTitle || a.title} description={a.seoDescription || a.description} type="article" publishedAt={a.publishedAt} updatedAt={a.updatedAt} canonical={a.canonical} image={a.ogImage} noindex={!articlePublic(a) || a.noindex} schemas={[...(articlePublic(a) ? [articleJson(a)] : []),breadcrumbs([{name:'Inicio',path:'/'},{name:'Blog',path:'/blog/'},{name:a.title,path:articlePath(a)}])]}><ReadingProgress/><div class="container"><header class="page-intro"><Breadcrumbs items={[{name:'Blog',path:'/blog/'},{name:a.title}]}/><p class="eyebrow">{a.contentType} {category && <>· <a href={`/blog/categoria/${category.data.slug}/`}>{category.data.title}</a></>}</p><h1>{a.title}</h1><p class="lead">{a.excerpt}</p><p class="small muted">Por {author?.name || 'Mavetio'} · {readingMinutes(article.body)} min de lectura {a.publishedAt && <>· <time datetime={a.publishedAt.toISOString()}>{formatDate(a.publishedAt)}</time></>}{a.updatedAt && <> · Actualizado: <time datetime={a.updatedAt.toISOString()}>{formatDate(a.updatedAt)}</time></>}</p>{!articlePublic(a) && <p class="notice">Borrador para revisión editorial. No publicado ni incluido en la búsqueda pública.</p>}</header><div class="article-layout"><div><article id="article-body" class="prose">{a.cover && <figure><img src={a.cover.src} alt={a.cover.alt} width={a.cover.width} height={a.cover.height} fetchpriority="high"/><figcaption>Ilustración editorial propia de Mavetio; no es una captura de software.</figcaption></figure>}<Content/></article>{a.relatedProductIds.map(id => <ProductCTA productId={id}/>)}<SourcesList sources={a.sources}/><FAQSection items={a.faq}/><ShareArticle/><aside class="card"><h2 style="font-size:1.2rem">Sobre {author?.name || 'Mavetio'}</h2><p>{author?.description}</p><a href="/sobre-nosotros/" class="text-link">Conoce Mavetio</a></aside></div><aside><TableOfContents headings={headings}/></aside></div>{tools.some(t => a.relatedToolIds.includes(t.data.slug)) && <section class="section"><h2>Herramientas relacionadas</h2><div class="grid-3">{tools.filter(t => a.relatedToolIds.includes(t.data.slug)).map(t => <ToolCard tool={t.data}/>)}</div></section>}{articles.some(t => a.relatedArticleIds.includes(t.data.slug)) && <section class="section"><h2>Continúa aprendiendo</h2><div class="grid-3">{articles.filter(t => a.relatedArticleIds.includes(t.data.slug)).map(t => <ArticleCard article={t.data}/>)}</div></section>}</div></BaseLayout>

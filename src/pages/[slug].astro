@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import { information } from '../config/information';
+import { site } from '../config/site';
+export function getStaticPaths() { return information.map(page => ({params:{slug:page.slug},props:{page}})); }
+const { page } = Astro.props;
+---
+<BaseLayout title={page.seoTitle || page.title} description={page.description} noindex={page.legal || false}><div class="container"><div class="page-intro"><Breadcrumbs items={[{name:page.legal ? page.title : page.slug === 'sobre-nosotros' ? 'Sobre Mavetio' : page.slug === 'soporte' ? 'Soporte' : 'Contacto'}]}/><p class="eyebrow">{page.legal ? 'Información · Borrador para revisión humana' : 'Mavetio Store'}</p><h1>{page.title}</h1><p class="lead">{page.description}</p></div><article class="prose">{page.sections.map(section => <section><h2>{section.title}</h2>{section.paragraphs.map(text => <p>{text}</p>)}</section>)}</article><div class="actions"><a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>{!page.legal && <a class="btn" href={site.corporateUrl}>Visitar Mavetio</a>}</div>{page.legal && <p class="small muted">Versión de trabajo: 10 de diciembre de 2026. La aprobación y las condiciones comerciales permanecen pendientes.</p>}</div></BaseLayout>

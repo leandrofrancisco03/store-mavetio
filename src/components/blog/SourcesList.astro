@@ -1,0 +1,5 @@
+---
+import { formatDate } from '../../lib/utils/format';
+interface Props { sources: { title: string; url: string; accessedAt: Date; note?: string }[] }
+---
+{Astro.props.sources.length > 0 && <section class="prose"><h2>Fuentes y referencias</h2><ul>{Astro.props.sources.map(s => <li><a href={s.url} rel="noopener noreferrer">{s.title}</a><br/><small>Consultada el {formatDate(s.accessedAt)}. {s.note}</small></li>)}</ul></section>}

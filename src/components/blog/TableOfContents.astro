@@ -1,0 +1,4 @@
+---
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+---
+<nav class="toc" aria-label="Índice del artículo"><strong>En esta guía</strong><ul>{Astro.props.headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>

@@ -1,0 +1,31 @@
+{
+  "slug": "generador-qr",
+  "title": "Generador de códigos QR",
+  "description": "Convierte texto o una URL en un código QR y descarga una imagen PNG. El contenido se procesa en tu navegador, sin registro ni servicios externos.",
+  "icon": "link",
+  "status": "published",
+  "instructions": [
+    "Introduce el texto o una URL completa.",
+    "Genera el QR y revisa el texto del resultado.",
+    "Descarga el PNG y prueba su lectura con un dispositivo antes de imprimir."
+  ],
+  "examples": [
+    "https://store.mavetio.com/herramientas/"
+  ],
+  "useCases": [
+    "Compartir una página en un material impreso.",
+    "Codificar una referencia textual sin acortadores."
+  ],
+  "faq": [
+    {
+      "question": "¿El QR caduca o permite editar el destino?",
+      "answer": "Es estático: contiene el texto original. No caduca por esta herramienta, pero la URL puede dejar de funcionar. Cambiar el contenido requiere generar otro QR."
+    },
+    {
+      "question": "¿Cómo preparo una impresión?",
+      "answer": "Conserva el margen blanco, evita deformarlo y prueba el tamaño final con un lector. La herramienta no visita ni certifica el destino."
+    }
+  ],
+  "seoTitle": "Generador de códigos QR gratis | Mavetio",
+  "seoDescription": "Convierte texto o una URL en un código QR y descarga una imagen PNG. El contenido se procesa en tu navegador, sin registro ni servicios externos."
+}
